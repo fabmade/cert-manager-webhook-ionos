@@ -16,7 +16,9 @@ certManager:
 
 image:
   repository: fabmade/cert-manager-webhook-ionos
-  tag: latest
+  # Defaults to the chart's appVersion. Avoid "latest": with IfNotPresent it
+  # silently changes the running version whenever a pod lands on a new node.
+  tag: ""
   pullPolicy: IfNotPresent
 
 nameOverride: ""
