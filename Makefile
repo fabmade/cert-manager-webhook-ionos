@@ -2,12 +2,12 @@ OS ?= $(shell go env GOOS)
 ARCH ?= $(shell go env GOARCH)
 
 IMAGE_NAME := "fabmade/cert-manager-webhook-ionos"
-IMAGE_TAG := "1.3.1"
+IMAGE_TAG := "1.4.0"
 
 OUT := $(shell pwd)/_out
 TEST := $(shell pwd)/_test
 
-K8S_VERSION := 1.28.3
+K8S_VERSION := 1.36.2
 ENVTEST_BINDIR := $(TEST)/kubebuilder/bin/k8s/$(K8S_VERSION)-$(OS)-$(ARCH)
 TEST_ASSET_KUBE_APISERVER := "$(ENVTEST_BINDIR)/kube-apiserver"
 TEST_ASSET_ETCD := "$(ENVTEST_BINDIR)/etcd"
