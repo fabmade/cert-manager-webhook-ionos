@@ -17,7 +17,7 @@ $(shell mkdir -p "$(OUT)")
 
 test: _test/kubebuilder
 	TEST_ASSET_ETCD="$(TEST_ASSET_ETCD)" TEST_ASSET_KUBE_APISERVER="$(TEST_ASSET_KUBE_APISERVER)" TEST_ASSET_KUBECTL="$(TEST_ASSET_KUBECTL)" \
-	go test -v .
+	go test -v ./...
 
 _test/kubebuilder:
 	go install sigs.k8s.io/controller-runtime/tools/setup-envtest@latest
