@@ -134,7 +134,9 @@ func (e *ionosSolver) clientInit(ch *acme.ChallengeRequest) (Config, error) {
 }
 
 func (e *ionosSolver) searchZoneName(searchZone string) (string, error) {
-	parts := strings.Split(searchZone, ".")
+	// cert-manager passes the zone name as the resolver returned it, which may
+	// be mixed-case when DNS 0x20 case randomization is in play.
+	parts := strings.Split(strings.ToLower(searchZone), ".")
 	parts = parts[:len(parts)-1]
 	var lastErr error
 	for i := 0; i <= len(parts)-2; i++ {
@@ -177,7 +179,7 @@ func (e *ionosSolver) removeTxtRecord(zoneName string, ch *acme.ChallengeRequest
 		return fmt.Errorf("unable to find id for zone name `%s`; %v", zoneName, err)
 	}
 
-	name := util.UnFqdn(ch.ResolvedFQDN)
+	name := challengeRecordName(ch.ResolvedFQDN)
 
 	recordId, err := e.ionosClient.GetRecordIdByName(e.context, zoneId, name)
 
@@ -198,7 +200,7 @@ func (e *ionosSolver) removeTxtRecord(zoneName string, ch *acme.ChallengeRequest
 
 func (e *ionosSolver) addTxtRecord(zoneName string, ch *acme.ChallengeRequest) error {
 
-	name := util.UnFqdn(ch.ResolvedFQDN)
+	name := challengeRecordName(ch.ResolvedFQDN)
 	content := ch.Key
 	zoneId, err := e.ionosClient.GetZoneIdByName(e.context, zoneName)
 
@@ -222,6 +224,12 @@ func (e *ionosSolver) addTxtRecord(zoneName string, ch *acme.ChallengeRequest) e
 	}
 	klog.Infof("Added TXT record successful")
 	return nil
+}
+
+// challengeRecordName converts the challenge FQDN into the record name the
+// IONOS API expects: lower-case and without the trailing dot.
+func challengeRecordName(fqdn string) string {
+	return strings.ToLower(util.UnFqdn(fqdn))
 }
 
 func loadConfig(cfgJSON *extapi.JSON) (ionosDNSProviderConfig, error) {

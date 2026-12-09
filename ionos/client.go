@@ -7,7 +7,12 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
+
+// maxErrorBodyLength caps how much of an API error response is copied into an
+// error message, so a misbehaving proxy cannot flood the cert-manager logs.
+const maxErrorBodyLength = 512
 
 type Client interface {
 	SetConfig(ctx context.Context, config *Config)
@@ -82,14 +87,22 @@ func (e *IonosClient) callDNSApi(ctx context.Context, url string, method string,
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	respBody, _ := io.ReadAll(resp.Body)
 	if resp.StatusCode == http.StatusOK || resp.StatusCode == http.StatusCreated {
 		return respBody, nil
 	}
 
-	return nil, fmt.Errorf("API error status:%s url:%s method:%s", resp.Status, url, method)
+	return nil, fmt.Errorf("API error status:%s url:%s method:%s body:%q", resp.Status, url, method, truncate(respBody, maxErrorBodyLength))
+}
+
+// truncate shortens body to at most limit bytes for use in error messages.
+func truncate(body []byte, limit int) string {
+	if len(body) <= limit {
+		return string(body)
+	}
+	return string(body[:limit]) + "..."
 }
 
 func (e *IonosClient) GetZoneIdByName(ctx context.Context, name string) (string, error) {
@@ -109,7 +122,8 @@ func (e *IonosClient) GetZoneIdByName(ctx context.Context, name string) (string,
 	}
 
 	for _, zone := range zones {
-		if zone.Name == name {
+		// DNS names are case-insensitive (RFC 4343).
+		if strings.EqualFold(zone.Name, name) {
 			return zone.Id, nil
 		}
 	}
