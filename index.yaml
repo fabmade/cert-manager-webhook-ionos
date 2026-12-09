@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   cert-manager-webhook-ionos:
   - apiVersion: v2
+    appVersion: 1.4.1
+    created: "2026-12-09T06:03:35.376752172Z"
+    description: Allow cert-manager to solve DNS challenges using IONOS DNS API 1.0.2
+      https://developer.hosting.ionos.de/docs/dns
+    digest: ef7104039498217e384787b8d07bc3658f5362df17bcf056de88918940e50090
+    name: cert-manager-webhook-ionos
+    urls:
+    - https://github.com/fabmade/cert-manager-webhook-ionos/releases/download/cert-manager-webhook-ionos-1.4.1/cert-manager-webhook-ionos-1.4.1.tgz
+    version: 1.4.1
+  - apiVersion: v2
     appVersion: 1.4.0
     created: "2026-12-09T05:08:30.741847395Z"
     description: Allow cert-manager to solve DNS challenges using IONOS DNS API 1.0.2
@@ -81,4 +91,4 @@ entries:
     urls:
     - https://github.com/fabmade/cert-manager-webhook-ionos/releases/download/cert-manager-webhook-ionos-1.0.1/cert-manager-webhook-ionos-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-09T05:08:30.741882317Z"
+generated: "2026-12-09T06:03:35.376769718Z"
