@@ -3,6 +3,7 @@ package ionos
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 )
 
@@ -25,7 +26,7 @@ func (e *MockClient) GetZoneIdByName(ctx context.Context, name string) (string, 
 	})
 
 	for _, zone := range zones {
-		if zone.Name == name {
+		if strings.EqualFold(zone.Name, name) {
 			return zone.Id, nil
 		}
 	}
