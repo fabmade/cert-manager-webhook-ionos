@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>fabmade/Agentic//renovate/default"
+  ],
+  "description": "Every merge to master publishes a public image and chart release, so nothing is merged automatically.",
+  "packageRules": [
+    {
+      "description": "No automerge: each release is published publicly and runs in prod",
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest",
+        "lockFileMaintenance",
+        "rollback",
+        "bump",
+        "replacement"
+      ],
+      "automerge": false
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "automerge": false
+  }
+}
