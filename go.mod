@@ -3,7 +3,7 @@ module github.com/fabmade/cert-manager-webhook-ionos
 go 1.27.5
 
 require (
-	github.com/cert-manager/cert-manager v1.21.2
+	github.com/cert-manager/cert-manager v1.21.3
 	github.com/miekg/dns v1.1.73
 	k8s.io/api v0.36.5
 	k8s.io/apiextensions-apiserver v0.36.5
