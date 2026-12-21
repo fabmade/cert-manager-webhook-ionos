@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/cert-manager/cert-manager v1.21.2
-	github.com/miekg/dns v1.1.73
+	github.com/miekg/dns v1.1.74
 	k8s.io/api v0.36.5
 	k8s.io/apiextensions-apiserver v0.36.5
 	k8s.io/apimachinery v0.36.5
